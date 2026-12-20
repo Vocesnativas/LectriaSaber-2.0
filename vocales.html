@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Aprende las vocales con Letrín en LectriaSaber 2.0.">
+<meta name="theme-color" content="#20c997">
+<title>Las vocales con Letrín | LectriaSaber 2.0</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.vocales-page{min-height:100vh;padding:38px 18px 70px;background:linear-gradient(135deg,#effcf6,#eef5ff)}
+.vocales-wrap{max-width:980px;margin:auto}
+.vocales-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}
+.vocales-top a{font-weight:800;color:#173b8f}
+.vocales-intro{text-align:center;margin:20px auto 30px}
+.vocales-intro .fox{font-size:64px}
+.vocales-intro h1{font-size:clamp(30px,5vw,46px);color:#173b8f;margin:8px 0}
+.vocales-intro p{color:#526174;font-size:18px}
+.vocales-card{background:white;border:1px solid #dcefe7;border-radius:26px;padding:28px;box-shadow:0 14px 34px rgba(17,150,111,.1);margin:20px 0}
+.vowel-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:22px 0}
+.vowel{border:0;border-radius:20px;min-height:120px;background:#eaf2ff;color:#173b8f;font-size:54px;font-weight:900;box-shadow:0 5px 0 #cbdcfb;transition:.2s}
+.vowel:nth-child(2){background:#fff1e8;color:#b45309;box-shadow:0 5px 0 #fed7aa}
+.vowel:nth-child(3){background:#f3e8ff;color:#7e22ce;box-shadow:0 5px 0 #e9d5ff}
+.vowel:nth-child(4){background:#dcfce7;color:#15803d;box-shadow:0 5px 0 #bbf7d0}
+.vowel:nth-child(5){background:#fce7f3;color:#be185d;box-shadow:0 5px 0 #fbcfe8}
+.vowel:hover,.vowel:focus{transform:translateY(-4px);outline:3px solid #20c997}
+.vowel small{display:block;font-size:13px;font-weight:700}
+.vowel-detail{min-height:90px;text-align:center;padding:18px;border-radius:18px;background:#f7fffb;color:#263449;font-size:20px}
+.vowel-detail strong{font-size:28px;color:#11966f}
+.activity-title{text-align:center;color:#173b8f;margin-bottom:10px}
+.activity-instruction{text-align:center;color:#64748b;margin-bottom:22px}
+.question-word{text-align:center;font-size:42px;font-weight:900;color:#173b8f;margin:16px}
+.answer-options{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.answer-options button{width:64px;height:64px;border:2px solid #dcefe7;border-radius:16px;background:white;color:#173b8f;font-size:30px;font-weight:900}
+.answer-options button:hover{background:#dff8ee;border-color:#20c997}
+.feedback{text-align:center;min-height:32px;margin-top:18px;font-weight:800}
+.next-question{display:block;margin:16px auto 0;border:0;border-radius:13px;background:#20c997;color:#073b2b;padding:13px 22px;font-weight:900}
+.completion{text-align:center;font-size:19px;color:#11966f;font-weight:800}
+@media(max-width:650px){.vowel-grid{grid-template-columns:repeat(3,1fr)}.vowel{min-height:95px}.vocales-card{padding:20px 15px}.vocales-top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="header">
+ <div class="container navbar">
+  <a href="index.html" class="logo"><span class="logo-icon">📚</span><span class="logo-text"><strong>LectriaSaber</strong><small>2.0</small></span></a>
+  <a href="index.html#lectura" class="btn btn-secondary">← Volver a Lectura</a>
+ </div>
+</header>
+<main class="vocales-page">
+<div class="vocales-wrap">
+ <div class="vocales-intro">
+  <div class="fox">🦊</div>
+  <span class="hero-tag">MIS PRIMEROS PASOS EN LA LECTURA · GRADO 1.º</span>
+  <h1>¡Las vocales con Letrín!</h1>
+  <p>Conoce sus formas, escucha sus sonidos y juega a reconocerlas.</p>
+ </div>
+ <section class="vocales-card" aria-labelledby="conoce-title">
+  <h2 id="conoce-title" class="activity-title">1. Conozcamos las cinco vocales</h2>
+  <p class="activity-instruction">Selecciona cada vocal para descubrir una palabra. Si tu dispositivo lo permite, Letrín también la pronunciará.</p>
+  <div class="vowel-grid">
+   <button class="vowel" data-vowel="A" data-word="Árbol" data-emoji="🌳" aria-label="Vocal A">A<small>árbol</small></button>
+   <button class="vowel" data-vowel="E" data-word="Elefante" data-emoji="🐘" aria-label="Vocal E">E<small>elefante</small></button>
+   <button class="vowel" data-vowel="I" data-word="Iglesia" data-emoji="⛪" aria-label="Vocal I">I<small>iglesia</small></button>
+   <button class="vowel" data-vowel="O" data-word="Oso" data-emoji="🐻" aria-label="Vocal O">O<small>oso</small></button>
+   <button class="vowel" data-vowel="U" data-word="Uvas" data-emoji="🍇" aria-label="Vocal U">U<small>uvas</small></button>
+  </div>
+  <div class="vowel-detail" id="vowelDetail" aria-live="polite">¡Elige una vocal para comenzar!</div>
+ </section>
+ <section class="vocales-card" aria-labelledby="juega-title">
+  <h2 id="juega-title" class="activity-title">2. ¡Ahora vamos a jugar!</h2>
+  <p class="activity-instruction">Observa la palabra y selecciona la vocal con la que comienza.</p>
+  <div class="question-word" id="questionWord">🌳 ÁRBOL</div>
+  <div class="answer-options" id="answerOptions">
+   <button type="button" data-answer="A">A</button><button type="button" data-answer="E">E</button><button type="button" data-answer="I">I</button><button type="button" data-answer="O">O</button><button type="button" data-answer="U">U</button>
+  </div>
+  <p class="feedback" id="feedback" aria-live="polite">¡Tú puedes! Elige una respuesta.</p>
+  <button type="button" class="next-question" id="nextQuestion" hidden>Siguiente palabra →</button>
+  <p class="completion" id="completion" hidden>🏆 ¡Excelente trabajo! Reconociste las vocales iniciales.</p>
+ </section>
+ <p style="text-align:center;margin-top:25px"><a class="btn btn-primary" href="index.html#lecturaPrimero">Continuar con la lectura BRILLANTE →</a></p>
+</div>
+</main>
+<script>
+const examples = [
+ {word:"ÁRBOL",emoji:"🌳",answer:"A"},
+ {word:"ELEFANTE",emoji:"🐘",answer:"E"},
+ {word:"IGUANA",emoji:"🦎",answer:"I"},
+ {word:"OSO",emoji:"🐻",answer:"O"},
+ {word:"UVAS",emoji:"🍇",answer:"U"}
+];
+let current = 0;
+let answered = false;
+const detail = document.getElementById("vowelDetail");
+document.querySelectorAll(".vowel").forEach(button => {
+ button.addEventListener("click", () => {
+  const vowel = button.dataset.vowel;
+  const word = button.dataset.word;
+  detail.innerHTML = '<strong>' + vowel + '</strong><br>' + button.dataset.emoji + ' ' + word;
+  if ("speechSynthesis" in window) {
+   window.speechSynthesis.cancel();
+   window.speechSynthesis.speak(new SpeechSynthesisUtterance(vowel + ". " + word));
+  }
+ });
+});
+const wordBox = document.getElementById("questionWord");
+const feedback = document.getElementById("feedback");
+const next = document.getElementById("nextQuestion");
+const completion = document.getElementById("completion");
+function showQuestion(){
+ const item = examples[current];
+ wordBox.textContent = item.emoji + " " + item.word;
+ feedback.textContent = "¡Tú puedes! Elige una respuesta.";
+ next.hidden = true;
+ answered = false;
+ document.querySelectorAll("[data-answer]").forEach(b => b.disabled = false);
+}
+document.querySelectorAll("[data-answer]").forEach(button => {
+ button.addEventListener("click", () => {
+  if(answered) return;
+  if(button.dataset.answer === examples[current].answer){
+   answered = true;
+   feedback.textContent = "✅ ¡Muy bien! " + examples[current].word + " comienza con " + examples[current].answer + ".";
+   next.hidden = false;
+   document.querySelectorAll("[data-answer]").forEach(b => b.disabled = true);
+  } else {
+   feedback.textContent = "💡 Inténtalo otra vez. Escucha el primer sonido de la palabra.";
+  }
+ });
+});
+next.addEventListener("click", () => {
+ current++;
+ if(current >= examples.length){
+  document.getElementById("answerOptions").hidden = true;
+  wordBox.hidden = true;
+  feedback.hidden = true;
+  next.hidden = true;
+  completion.hidden = false;
+ } else {
+  showQuestion();
+ }
+});
+showQuestion();
+</script>
+</body>
+</html>
