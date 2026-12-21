@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Taller interactivo de escritura: forma palabras, construye oraciones y crea textos con Letrín.">
+<meta name="theme-color" content="#20c997">
+<title>Taller de escritura con Letrín | LectriaSaber 2.0</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.write-page{min-height:100vh;padding:34px 18px 70px;background:linear-gradient(135deg,#effcf6,#eef5ff)}
+.write-wrap{max-width:1020px;margin:auto}
+.write-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.write-intro{text-align:center;margin:28px auto 34px}
+.write-intro .fox{font-size:66px}
+.write-intro h1{font-size:clamp(30px,5vw,46px);color:#173b8f;margin:8px 0}
+.write-intro p{font-size:18px;color:#526174}
+.write-card{background:#fff;border:1px solid #dcefe7;border-radius:24px;padding:26px;margin:20px 0;box-shadow:0 14px 34px rgba(17,150,111,.1)}
+.write-card h2{text-align:center;color:#173b8f;margin-bottom:8px}
+.help{text-align:center;color:#64748b;margin-bottom:20px}
+.word-challenge{text-align:center;background:#f7fffb;border-radius:18px;padding:20px}
+.picture{font-size:54px}
+.target-word{font-size:30px;font-weight:900;color:#173b8f;letter-spacing:2px;margin:8px}
+.syllables,.built-word,.sentence-pieces{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+.syllable-btn,.piece-btn{border:2px solid #cbdcfb;border-radius:14px;background:#eaf2ff;color:#173b8f;padding:13px 18px;font-size:23px;font-weight:900;cursor:pointer}
+.syllable-btn:hover,.piece-btn:hover{background:#dff8ee;border-color:#20c997}
+.built-word{min-height:58px;padding:10px;border:2px dashed #b7d9ca;border-radius:14px;background:#fbfffd}
+.built-word span{font-size:24px;font-weight:900;color:#11966f}
+.action-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.action-btn{border:0;border-radius:13px;padding:12px 19px;background:#20c997;color:#073b2b;font-weight:900;cursor:pointer}
+.action-btn.secondary{background:#eaf2ff;color:#173b8f}
+.feedback{text-align:center;min-height:30px;margin-top:14px;font-weight:800}
+.sentence-target{font-size:22px;font-weight:800;text-align:center;color:#173b8f;background:#f7fffb;padding:18px;border-radius:16px}
+.sentence-pieces button{font-size:18px}
+.sentence-result{min-height:54px;border:2px dashed #b7d9ca;border-radius:14px;padding:12px;text-align:center;color:#11966f;font-size:20px;font-weight:800}
+textarea{width:100%;min-height:120px;padding:15px;border:2px solid #dcefe7;border-radius:15px;font:17px Arial;resize:vertical}
+textarea:focus{outline:3px solid #b9f0dc;border-color:#20c997}
+.write-tip{background:#fff8e7;border-radius:14px;padding:14px;color:#77520b;margin-top:14px}
+@media(max-width:620px){.write-card{padding:19px 14px}.write-top{align-items:flex-start}.syllable-btn{padding:11px 14px;font-size:20px}}
+</style>
+</head>
+<body>
+<header class="header"><div class="container navbar">
+<a href="index.html" class="logo"><span class="logo-icon">📚</span><span class="logo-text"><strong>LectriaSaber</strong><small>2.0</small></span></a>
+<a href="index.html#escritura" class="btn btn-secondary">← Volver a Escritura</a>
+</div></header>
+<main class="write-page"><div class="write-wrap">
+<div class="write-intro"><div class="fox">🦊</div><span class="hero-tag">TALLER DE ESCRITURA · GRADOS 1.º A 3.º</span><h1>¡Escribimos con Letrín!</h1><p>Juega con las sílabas, organiza tus ideas y escribe tus propias oraciones.</p></div>
+<section class="write-card">
+<h2>1. Construye la palabra</h2><p class="help">Observa la imagen y selecciona las sílabas en el orden correcto.</p>
+<div class="word-challenge"><div class="picture" id="picture">🦋</div><div class="target-word" id="targetWord">MA - RI - PO - SA</div><div class="syllables" id="syllableOptions"></div><p class="help">Tu palabra:</p><div class="built-word" id="builtWord" aria-live="polite">Selecciona las sílabas…</div>
+<div class="action-row"><button class="action-btn" id="checkWord">Comprobar</button><button class="action-btn secondary" id="clearWord">Borrar</button><button class="action-btn secondary" id="hearWord">🔊 Escuchar</button></div><p class="feedback" id="wordFeedback" aria-live="polite">¡Vamos a formar la primera palabra!</p></div>
+</section>
+<section class="write-card">
+<h2>2. Ordena la oración</h2><p class="help">Pulsa las palabras para organizarlas y construir una oración con sentido.</p>
+<div class="sentence-target" id="sentenceHint">¿Qué hace la niña?</div><div class="sentence-pieces" id="sentenceOptions"></div><div class="sentence-result" id="sentenceResult">Tu oración aparecerá aquí.</div>
+<div class="action-row"><button class="action-btn" id="checkSentence">Comprobar oración</button><button class="action-btn secondary" id="resetSentence">Volver a empezar</button></div><p class="feedback" id="sentenceFeedback" aria-live="polite"></p>
+</section>
+<section class="write-card">
+<h2>3. Ahora escribe tú</h2><p class="help">Escribe una oración sobre lo que observas. Recuerda comenzar con mayúscula y terminar con punto.</p>
+<div class="picture" style="text-align:center">🌳 🐦 ☀️</div>
+<textarea id="studentText" maxlength="350" placeholder="Ejemplo: El pájaro canta en el árbol."></textarea>
+<div class="action-row" style="margin-top:14px"><button class="action-btn" id="reviewText">Revisar mi escritura</button><button class="action-btn secondary" id="readText">🔊 Escuchar mi oración</button></div>
+<p class="feedback" id="textFeedback" aria-live="polite">Escribe tu propia idea. ¡Todas las voces cuentan!</p>
+<div class="write-tip">💡 Recuerda: una oración expresa una idea completa. Usa mayúscula al comenzar y un signo de puntuación al terminar.</div>
+</section>
+<p style="text-align:center;margin-top:26px"><a class="btn btn-primary" href="comprension.html">Continuar al laboratorio de comprensión →</a></p>
+</div></main>
+<script>
+const wordTasks=[
+ {image:"🦋",word:"MARIPOSA",parts:["MA","RI","PO","SA"],options:["PO","MA","SA","RI"]},
+ {image:"🏡",word:"CASITA",parts:["CA","SI","TA"],options:["TA","CA","SI"]},
+ {image:"🍌",word:"BANANA",parts:["BA","NA","NA"],options:["NA","BA","NA"]}
+];
+let task=0,chosen=[];
+const options=document.getElementById("syllableOptions"),built=document.getElementById("builtWord"),wordFeedback=document.getElementById("wordFeedback");
+function renderWord(){
+ const t=wordTasks[task];document.getElementById("picture").textContent=t.image;document.getElementById("targetWord").textContent=t.parts.join(" - ");chosen=[];
+ built.textContent="Selecciona las sílabas…";options.innerHTML="";
+ t.options.forEach((part,i)=>{const b=document.createElement("button");b.className="syllable-btn";b.textContent=part;b.type="button";b.addEventListener("click",()=>{chosen.push({part,index:i});b.disabled=true;built.textContent=chosen.map(x=>x.part).join(" ");});options.appendChild(b);});
+ wordFeedback.textContent="Forma la palabra usando las sílabas.";
+}
+document.getElementById("checkWord").addEventListener("click",()=>{
+ const answer=chosen.map(x=>x.part).join("");const correct=wordTasks[task].word;
+ if(answer===correct){wordFeedback.textContent="✅ ¡Excelente! Formaste "+correct+".";if(task<wordTasks.length-1){task++;setTimeout(renderWord,900);}else{wordFeedback.textContent="🏆 ¡Terminaste las tres palabras! Puedes volver a practicarlas.";}}
+ else{wordFeedback.textContent="💡 Revisa el orden de las sílabas e inténtalo otra vez.";}
+});
+document.getElementById("clearWord").addEventListener("click",renderWord);
+document.getElementById("hearWord").addEventListener("click",()=>speak(wordTasks[task].word));
+const sentenceWords=["La","niña","lee","un","cuento."],sentenceAnswer=["La","niña","lee","un","cuento."];
+let sentenceChosen=[];
+function renderSentence(){
+ const shuffled=["cuento.","lee","La","un","niña"];sentenceChosen=[];const box=document.getElementById("sentenceOptions");box.innerHTML="";
+ shuffled.forEach(w=>{const b=document.createElement("button");b.className="piece-btn";b.type="button";b.textContent=w;b.addEventListener("click",()=>{sentenceChosen.push(w);b.disabled=true;document.getElementById("sentenceResult").textContent=sentenceChosen.join(" ");});box.appendChild(b);});
+ document.getElementById("sentenceResult").textContent="Tu oración aparecerá aquí.";document.getElementById("sentenceFeedback").textContent="";
+}
+document.getElementById("checkSentence").addEventListener("click",()=>{
+ const ok=sentenceChosen.join(" ")===sentenceAnswer.join(" ");
+ document.getElementById("sentenceFeedback").textContent=ok?"✅ ¡Muy bien! La oración tiene sentido y está ordenada.":"💡 Prueba otro orden: piensa quién realiza la acción y qué hace.";
+});
+document.getElementById("resetSentence").addEventListener("click",renderSentence);
+document.getElementById("reviewText").addEventListener("click",()=>{
+ const value=document.getElementById("studentText").value.trim();const feedback=document.getElementById("textFeedback");
+ if(!value){feedback.textContent="Primero escribe una oración.";return;}
+ const startsUpper=/^[A-ZÁÉÍÓÚÜÑ¿¡]/.test(value);const endsPunct=/[.!?]$/.test(value);
+ feedback.textContent=(startsUpper?"✅ Comienza con mayúscula. ":"💡 Recuerda comenzar con mayúscula. ")+(endsPunct?"✅ Tiene signo de puntuación final.":"💡 Agrega un punto o signo de cierre al final.")+" Revisa que tu idea se entienda.";
+});
+document.getElementById("readText").addEventListener("click",()=>{const value=document.getElementById("studentText").value.trim();if(value)speak(value);else document.getElementById("textFeedback").textContent="Escribe primero tu oración para poder escucharla.";});
+function speak(value){if("speechSynthesis" in window){window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(value);utterance.lang="es-CO";window.speechSynthesis.speak(utterance);}else{alert("Tu navegador no tiene disponible la lectura en voz alta.");}}
+renderWord();renderSentence();
+</script>
+</body></html>
