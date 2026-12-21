@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Aprende las consonantes y forma sílabas con Letrín en LectriaSaber 2.0.">
+<meta name="theme-color" content="#20c997">
+<title>Las consonantes con Letrín | LectriaSaber 2.0</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.lesson-page{min-height:100vh;padding:38px 18px 70px;background:linear-gradient(135deg,#effcf6,#eef5ff)}
+.lesson-wrap{max-width:980px;margin:auto}
+.lesson-intro{text-align:center;margin:20px auto 30px}
+.lesson-intro .fox{font-size:64px}
+.lesson-intro h1{font-size:clamp(30px,5vw,46px);color:#173b8f;margin:8px 0}
+.lesson-intro p{color:#526174;font-size:18px}
+.lesson-card{background:#fff;border:1px solid #dcefe7;border-radius:26px;padding:28px;box-shadow:0 14px 34px rgba(17,150,111,.1);margin:20px 0}
+.lesson-title{text-align:center;color:#173b8f;margin-bottom:10px}
+.lesson-help{text-align:center;color:#64748b;margin-bottom:22px}
+.letter-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:22px 0}
+.letter{border:0;border-radius:18px;min-height:115px;background:#eaf2ff;color:#173b8f;font-size:48px;font-weight:900;box-shadow:0 5px 0 #cbdcfb;cursor:pointer}
+.letter:nth-child(2){background:#fff1e8;color:#b45309;box-shadow:0 5px 0 #fed7aa}
+.letter:nth-child(3){background:#f3e8ff;color:#7e22ce;box-shadow:0 5px 0 #e9d5ff}
+.letter:nth-child(4){background:#dcfce7;color:#15803d;box-shadow:0 5px 0 #bbf7d0}
+.letter:nth-child(5){background:#fce7f3;color:#be185d;box-shadow:0 5px 0 #fbcfe8}
+.letter small{display:block;font-size:13px;font-weight:700}
+.letter-detail{text-align:center;min-height:105px;padding:18px;border-radius:18px;background:#f7fffb;color:#263449;font-size:19px}
+.letter-detail strong{font-size:27px;color:#11966f}
+.syllable-row{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:18px 0}
+.syllable{background:#eaf2ff;border-radius:14px;padding:12px 17px;color:#173b8f;font-size:25px;font-weight:900}
+.word-row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.word-chip{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:15px;padding:12px 16px;font-size:19px;font-weight:800;color:#166534}
+.question-word{text-align:center;font-size:38px;font-weight:900;color:#173b8f;margin:18px}
+.answer-options{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.answer-options button{width:62px;height:62px;border:2px solid #dcefe7;border-radius:16px;background:white;color:#173b8f;font-size:28px;font-weight:900;cursor:pointer}
+.answer-options button:hover{background:#dff8ee;border-color:#20c997}
+.answer-options button:disabled{opacity:.55;cursor:default}
+.feedback{text-align:center;min-height:32px;margin-top:18px;font-weight:800}
+.next-question{display:block;margin:16px auto 0;border:0;border-radius:13px;background:#20c997;color:#073b2b;padding:13px 22px;font-weight:900;cursor:pointer}
+.completion{text-align:center;font-size:19px;color:#11966f;font-weight:800}
+@media(max-width:650px){.letter-grid{grid-template-columns:repeat(3,1fr)}.letter{min-height:90px}.lesson-card{padding:20px 15px}}
+</style>
+</head>
+<body>
+<header class="header">
+ <div class="container navbar">
+  <a href="index.html" class="logo"><span class="logo-icon">📚</span><span class="logo-text"><strong>LectriaSaber</strong><small>2.0</small></span></a>
+  <a href="index.html#lectura" class="btn btn-secondary">← Volver a Lectura</a>
+ </div>
+</header>
+<main class="lesson-page">
+<div class="lesson-wrap">
+ <div class="lesson-intro">
+  <div class="fox">🦊</div>
+  <span class="hero-tag">MIS PRIMEROS PASOS EN LA LECTURA · GRADO 1.º</span>
+  <h1>¡Las consonantes con Letrín!</h1>
+  <p>Descubre sus sonidos, forma sílabas y reconoce palabras.</p>
+ </div>
+ <section class="lesson-card">
+  <h2 class="lesson-title">1. Conozcamos cinco consonantes</h2>
+  <p class="lesson-help">Selecciona una letra para escuchar su sonido y descubrir cómo se une con las vocales.</p>
+  <div class="letter-grid">
+   <button class="letter" data-letter="M" data-syllables="MA · ME · MI · MO · MU" data-word="MAMÁ" data-emoji="👩">M<small>mamá</small></button>
+   <button class="letter" data-letter="P" data-syllables="PA · PE · PI · PO · PU" data-word="PATO" data-emoji="🦆">P<small>pato</small></button>
+   <button class="letter" data-letter="S" data-syllables="SA · SE · SI · SO · SU" data-word="SOPA" data-emoji="🍲">S<small>sopa</small></button>
+   <button class="letter" data-letter="L" data-syllables="LA · LE · LI · LO · LU" data-word="LUNA" data-emoji="🌙">L<small>luna</small></button>
+   <button class="letter" data-letter="T" data-syllables="TA · TE · TI · TO · TU" data-word="TOMATE" data-emoji="🍅">T<small>tomate</small></button>
+  </div>
+  <div class="letter-detail" id="letterDetail" aria-live="polite">¡Elige una consonante para comenzar!</div>
+ </section>
+ <section class="lesson-card">
+  <h2 class="lesson-title">2. Unimos consonantes y vocales</h2>
+  <p class="lesson-help">Lee en voz alta cada sílaba. Luego intenta formar una palabra.</p>
+  <div class="syllable-row"><span class="syllable">MA</span><span class="syllable">ME</span><span class="syllable">MI</span><span class="syllable">MO</span><span class="syllable">MU</span></div>
+  <div class="word-row"><span class="word-chip">MAMÁ 👩</span><span class="word-chip">MIMO 🤗</span><span class="word-chip">MULA 🫏</span></div>
+  <div class="syllable-row"><span class="syllable">PA</span><span class="syllable">PE</span><span class="syllable">PI</span><span class="syllable">PO</span><span class="syllable">PU</span></div>
+  <div class="word-row"><span class="word-chip">PATO 🦆</span><span class="word-chip">PIPA</span><span class="word-chip">PUMA 🐆</span></div>
+ </section>
+ <section class="lesson-card">
+  <h2 class="lesson-title">3. ¡Juguemos a reconocer!</h2>
+  <p class="lesson-help">Observa la palabra y selecciona la consonante con la que comienza.</p>
+  <div class="question-word" id="questionWord">👩 MAMÁ</div>
+  <div class="answer-options" id="answerOptions">
+   <button type="button" data-answer="M">M</button><button type="button" data-answer="P">P</button><button type="button" data-answer="S">S</button><button type="button" data-answer="L">L</button><button type="button" data-answer="T">T</button>
+  </div>
+  <p class="feedback" id="feedback" aria-live="polite">¡Tú puedes! Elige una respuesta.</p>
+  <button type="button" class="next-question" id="nextQuestion" hidden>Siguiente palabra →</button>
+  <p class="completion" id="completion" hidden>🏆 ¡Excelente! Reconociste las consonantes iniciales.</p>
+ </section>
+ <p style="text-align:center;margin-top:25px"><a class="btn btn-primary" href="index.html#lecturaPrimero">Continuar con la lectura BRILLANTE →</a></p>
+</div>
+</main>
+<script>
+const letters = {
+ M:{syllables:"MA · ME · MI · MO · MU",word:"MAMÁ",emoji:"👩",sound:"mmm"},
+ P:{syllables:"PA · PE · PI · PO · PU",word:"PATO",emoji:"🦆",sound:"p"},
+ S:{syllables:"SA · SE · SI · SO · SU",word:"SOPA",emoji:"🍲",sound:"sss"},
+ L:{syllables:"LA · LE · LI · LO · LU",word:"LUNA",emoji:"🌙",sound:"lll"},
+ T:{syllables:"TA · TE · TI · TO · TU",word:"TOMATE",emoji:"🍅",sound:"t"}
+};
+const detail = document.getElementById("letterDetail");
+document.querySelectorAll(".letter").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const item=letters[button.dataset.letter];
+  detail.innerHTML='<strong>'+button.dataset.letter+'</strong><br><div class="syllable-row">'+item.syllables.split(" · ").map(s=>'<span class="syllable">'+s+'</span>').join("")+'</div><div>'+item.emoji+' '+item.word+'</div>';
+  if("speechSynthesis" in window){window.speechSynthesis.cancel();window.speechSynthesis.speak(new SpeechSynthesisUtterance(item.sound+". "+item.syllables+". "+item.word));}
+ });
+});
+const questions=[
+ {word:"MAMÁ",emoji:"👩",answer:"M"},
+ {word:"PATO",emoji:"🦆",answer:"P"},
+ {word:"SOPA",emoji:"🍲",answer:"S"},
+ {word:"LUNA",emoji:"🌙",answer:"L"},
+ {word:"TOMATE",emoji:"🍅",answer:"T"}
+];
+let current=0,answered=false;
+const wordBox=document.getElementById("questionWord");
+const feedback=document.getElementById("feedback");
+const next=document.getElementById("nextQuestion");
+const completion=document.getElementById("completion");
+function showQuestion(){
+ const item=questions[current];wordBox.textContent=item.emoji+" "+item.word;
+ feedback.textContent="¡Tú puedes! Elige una respuesta.";next.hidden=true;answered=false;
+ document.querySelectorAll("[data-answer]").forEach(b=>{b.disabled=false;});
+}
+document.querySelectorAll("[data-answer]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  if(answered)return;
+  if(button.dataset.answer===questions[current].answer){
+   answered=true;feedback.textContent="✅ ¡Muy bien! "+questions[current].word+" comienza con "+questions[current].answer+".";
+   next.hidden=false;document.querySelectorAll("[data-answer]").forEach(b=>b.disabled=true);
+  }else{feedback.textContent="💡 Inténtalo otra vez. Escucha el primer sonido de la palabra.";}
+ });
+});
+next.addEventListener("click",()=>{
+ current++;
+ if(current>=questions.length){document.getElementById("answerOptions").hidden=true;wordBox.hidden=true;feedback.hidden=true;next.hidden=true;completion.hidden=false;}
+ else showQuestion();
+});
+showQuestion();
+</script>
+</body>
+</html>
