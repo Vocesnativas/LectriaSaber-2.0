@@ -118,13 +118,35 @@ document.querySelectorAll("[data-grade]").forEach(b=>b.addEventListener("click",
  if("speechSynthesis" in window)window.speechSynthesis.cancel();
  renderStory();
 }));
+const audioStatus=document.getElementById("audioStatus");
+let activeUtterance=null;
 document.getElementById("readButton").addEventListener("click",()=>{
- if(!("speechSynthesis" in window)){feedback.textContent="Este navegador no tiene disponible la lectura en voz alta.";return;}
+ if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){
+  audioStatus.textContent="La lectura automática no está disponible en este navegador. Prueba con Chrome o Edge actualizado.";
+  return;
+ }
  window.speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(document.getElementById("storyTitle").textContent+". "+storyText.textContent);
- u.lang="es-CO";u.rate=.9;window.speechSynthesis.speak(u);
+ const textToRead=document.getElementById("storyTitle").textContent+". "+storyText.textContent;
+ activeUtterance=new SpeechSynthesisUtterance(textToRead);
+ const chooseVoice=()=>{
+  const voices=window.speechSynthesis.getVoices();
+  const spanish=voices.find(v=>/^es(-|_)?co/i.test(v.lang))||voices.find(v=>/^es/i.test(v.lang));
+  if(spanish)activeUtterance.voice=spanish;
+ };
+ chooseVoice();
+ activeUtterance.lang="es-CO";
+ activeUtterance.rate=0.88;
+ activeUtterance.pitch=1;
+ activeUtterance.onstart=()=>{audioStatus.textContent="🔊 Reproduciendo el cuento…";};
+ activeUtterance.onend=()=>{audioStatus.textContent="Lectura terminada.";};
+ activeUtterance.onerror=(event)=>{audioStatus.textContent="No se pudo reproducir el audio ("+event.error+"). Revisa el volumen y prueba en Chrome o Edge.";};
+ window.speechSynthesis.speak(activeUtterance);
+ if(window.speechSynthesis.paused)window.speechSynthesis.resume();
 });
-document.getElementById("stopButton").addEventListener("click",()=>{if("speechSynthesis" in window)window.speechSynthesis.cancel();});
+document.getElementById("stopButton").addEventListener("click",()=>{
+ if("speechSynthesis" in window)window.speechSynthesis.cancel();
+ audioStatus.textContent="Lectura detenida.";
+});
 renderStory();
 </script>
 </body>
