@@ -64,6 +64,30 @@ textarea:focus{outline:3px solid #b9f0dc;border-color:#20c997}
 <p class="feedback" id="textFeedback" aria-live="polite">Escribe tu propia idea. ¡Todas las voces cuentan!</p>
 <div class="write-tip">💡 Recuerda: una oración expresa una idea completa. Usa mayúscula al comenzar y un signo de puntuación al terminar.</div>
 </section>
+<section class="write-card">
+<h2>4. Crea un texto</h2><p class="help">Escribe un texto breve con un título, varias ideas y un final. Puedes elegir el tema.</p>
+<div class="action-row" style="margin-bottom:14px">
+<button class="action-btn secondary" type="button" data-topic="Un día especial en mi escuela">🏫 Mi escuela</button>
+<button class="action-btn secondary" type="button" data-topic="Un animal que conozco">🐾 Un animal</button>
+<button class="action-btn secondary" type="button" data-topic="Una aventura junto al río">🌊 Una aventura</button>
+</div>
+<input id="textTitle" type="text" maxlength="80" placeholder="Escribe el título de tu texto" style="width:100%;box-sizing:border-box;padding:13px;border:2px solid #dcefe7;border-radius:12px;font:17px Arial;margin-bottom:12px">
+<textarea id="creativeText" maxlength="1200" style="min-height:190px" placeholder="Comienza a escribir: ¿qué sucede?, ¿quiénes participan?, ¿cómo termina?"></textarea>
+<div class="action-row" style="margin-top:14px"><button class="action-btn" id="reviewCreative">Revisar mi texto</button><button class="action-btn secondary" id="hearCreative">🔊 Escuchar mi texto</button></div>
+<p class="feedback" id="creativeFeedback" aria-live="polite"></p>
+<div class="write-tip">🧩 Un texto tiene ideas relacionadas. Recuerda separar las ideas en oraciones y revisar mayúsculas, puntuación y claridad.</div>
+</section>
+<section class="write-card">
+<h2>5. Desafío de creatividad</h2><p class="help">Deja volar tu imaginación. Elige un reto y crea algo original.</p>
+<div class="word-challenge">
+<div class="picture">✨ 💡 🌱</div>
+<p class="sentence-target" id="creativeChallenge">Imagina que una semilla puede hablar. ¿Qué historia contaría?</p>
+<div class="action-row"><button class="action-btn secondary" id="newChallenge">🎲 Otro desafío</button></div>
+<textarea id="creativeAnswer" maxlength="700" placeholder="Escribe tu idea, inventa un personaje o crea un final sorprendente…" style="margin-top:15px"></textarea>
+<div class="action-row" style="margin-top:12px"><button class="action-btn" id="saveIdea">Revisar mi creación</button></div>
+<p class="feedback" id="ideaFeedback" aria-live="polite"></p>
+</div>
+</section>
 <p style="text-align:center;margin-top:26px"><a class="btn btn-primary" href="comprension.html">Continuar al laboratorio de comprensión →</a></p>
 </div></main>
 <script>
@@ -108,5 +132,32 @@ document.getElementById("reviewText").addEventListener("click",()=>{
 document.getElementById("readText").addEventListener("click",()=>{const value=document.getElementById("studentText").value.trim();if(value)speak(value);else document.getElementById("textFeedback").textContent="Escribe primero tu oración para poder escucharla.";});
 function speak(value){if("speechSynthesis" in window){window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(value);utterance.lang="es-CO";window.speechSynthesis.speak(utterance);}else{alert("Tu navegador no tiene disponible la lectura en voz alta.");}}
 renderWord();renderSentence();
+const topics=["Un día especial en mi escuela","Un animal que conozco","Una aventura junto al río"];
+document.querySelectorAll("[data-topic]").forEach(b=>b.addEventListener("click",()=>{
+ document.getElementById("textTitle").value=b.dataset.topic;
+ document.getElementById("creativeText").focus();
+}));
+document.getElementById("reviewCreative").addEventListener("click",()=>{
+ const title=document.getElementById("textTitle").value.trim(),body=document.getElementById("creativeText").value.trim(),f=document.getElementById("creativeFeedback");
+ if(!title||!body){f.textContent="Escribe un título y desarrolla algunas ideas para formar tu texto.";return;}
+ const sentences=body.split(/[.!?]+/).filter(x=>x.trim()).length;
+ f.textContent="Tu texto tiene título y "+sentences+" oración(es). "+(sentences>=3?"¡Buen desarrollo! Revisa que las ideas estén conectadas.":"Puedes ampliarlo con más detalles, acciones y un final.");
+});
+document.getElementById("hearCreative").addEventListener("click",()=>{
+ const title=document.getElementById("textTitle").value.trim(),body=document.getElementById("creativeText").value.trim();
+ if(title||body)speak(title+". "+body);else document.getElementById("creativeFeedback").textContent="Escribe primero tu texto.";
+});
+const challenges=["Imagina que una semilla puede hablar. ¿Qué historia contaría?","Inventa un personaje que encuentra una llave misteriosa. ¿Qué abre?","Si los animales de tu comunidad organizaran una reunión, ¿qué conversarían?","Crea un final diferente para un cuento que conozcas.","Imagina un invento que ayude a cuidar el agua. ¿Cómo funciona?"];
+let challengeIndex=0;
+document.getElementById("newChallenge").addEventListener("click",()=>{
+ challengeIndex=(challengeIndex+1)%challenges.length;
+ document.getElementById("creativeChallenge").textContent=challenges[challengeIndex];
+ document.getElementById("creativeAnswer").value="";
+ document.getElementById("ideaFeedback").textContent="";
+});
+document.getElementById("saveIdea").addEventListener("click",()=>{
+ const value=document.getElementById("creativeAnswer").value.trim();
+ document.getElementById("ideaFeedback").textContent=value.length<15?"Desarrolla un poco más tu idea: agrega detalles o explica qué sucede.":"¡Idea revisada! Tu imaginación puede convertirse en una gran historia. Relee y mejora los detalles.";
+});
 </script>
 </body></html>
