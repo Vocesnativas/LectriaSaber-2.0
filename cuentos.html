@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cuentos originales para leer, escuchar y comprender con LectriaSaber 2.0.">
+<meta name="theme-color" content="#20c997">
+<title>La biblioteca de cuentos | LectriaSaber 2.0</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.story-page{min-height:100vh;padding:36px 18px 70px;background:linear-gradient(135deg,#effcf6,#eef5ff)}
+.story-wrap{max-width:1050px;margin:auto}
+.story-intro{text-align:center;margin:22px auto 30px}
+.story-intro .mascot{font-size:62px}
+.story-intro h1{font-size:clamp(30px,5vw,45px);color:#173b8f;margin:8px 0}
+.story-intro p{color:#526174;font-size:18px}
+.story-card{background:#fff;border:1px solid #dcefe7;border-radius:24px;padding:25px;margin:18px 0;box-shadow:0 12px 30px rgba(17,150,111,.08)}
+.grade-list{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.grade-button{border:0;border-radius:16px;padding:17px 10px;background:#eaf2ff;color:#173b8f;font-weight:900;font-size:18px;cursor:pointer}
+.grade-button[aria-pressed="true"]{background:#20c997;color:#073b2b;outline:3px solid #b9f3df}
+.story-label{text-align:center;color:#11966f;font-weight:900;letter-spacing:.04em}
+.story-title{text-align:center;color:#173b8f;font-size:clamp(24px,4vw,34px);margin:10px 0}
+.story-text{font-size:19px;line-height:1.85;color:#263449;max-width:800px;margin:20px auto;white-space:pre-line}
+.story-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.story-actions button{border:0;border-radius:13px;padding:12px 18px;font-weight:800;cursor:pointer;background:#20c997;color:#073b2b}
+.story-actions .stop{background:#eaf2ff;color:#173b8f}
+.quiz-title{text-align:center;color:#173b8f;margin-top:8px}
+.question{font-weight:800;color:#263449;margin:20px 0 12px}
+.options{display:flex;flex-wrap:wrap;gap:10px}
+.options button{border:2px solid #dcefe7;border-radius:12px;background:#fff;padding:11px 15px;color:#173b8f;font-weight:700;cursor:pointer}
+.options button:disabled{opacity:.7;cursor:default}
+.feedback{text-align:center;min-height:30px;font-weight:800;margin-top:18px}
+@media(max-width:650px){.grade-list{grid-template-columns:repeat(2,1fr)}.story-card{padding:19px 15px}.story-text{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="header">
+ <div class="container navbar">
+  <a href="index.html" class="logo"><span class="logo-icon">📚</span><span class="logo-text"><strong>LectriaSaber</strong><small>2.0</small></span></a>
+  <a href="index.html#lectura" class="btn btn-secondary">← Volver a Lectura</a>
+ </div>
+</header>
+<main class="story-page">
+<div class="story-wrap">
+ <div class="story-intro">
+  <div class="mascot">🦊📖</div>
+  <span class="hero-tag">LEER · ESCUCHAR · COMPRENDER</span>
+  <h1>La biblioteca de Letrín</h1>
+  <p>Elige tu grado, disfruta un cuento original y demuestra lo que comprendiste.</p>
+ </div>
+ <section class="story-card">
+  <h2 class="story-label">SELECCIONA TU GRADO</h2>
+  <div class="grade-list" id="gradeList">
+   <button class="grade-button" data-grade="1" aria-pressed="true">1.º</button>
+   <button class="grade-button" data-grade="2" aria-pressed="false">2.º</button>
+   <button class="grade-button" data-grade="3" aria-pressed="false">3.º</button>
+   <button class="grade-button" data-grade="4" aria-pressed="false">4.º</button>
+   <button class="grade-button" data-grade="5" aria-pressed="false">5.º</button>
+  </div>
+ </section>
+ <article class="story-card" aria-live="polite">
+  <p class="story-label" id="storyGrade">CUENTO PARA GRADO 1.º</p>
+  <h2 class="story-title" id="storyTitle">La semilla de Luna</h2>
+  <div class="story-text" id="storyText"></div>
+  <div class="story-actions">
+   <button type="button" id="readButton">🔊 Escuchar cuento</button>
+   <button type="button" class="stop" id="stopButton">Detener audio</button>
+  </div>
+ </article>
+ <section class="story-card">
+  <h2 class="quiz-title">🧠 Compruebo lo que comprendí</h2>
+  <div id="quizArea"></div>
+  <p class="feedback" id="quizFeedback" aria-live="polite">Lee el cuento y responde las preguntas.</p>
+ </section>
+ <p style="text-align:center;margin-top:25px"><a class="btn btn-primary" href="index.html#lectura">Volver al Mundo de la lectura →</a></p>
+</div>
+</main>
+<script>
+const stories={
+1:{title:"La semilla de Luna",text:"Luna encontró una semilla junto al camino.\n\n—¿Qué serás cuando crezcas? —preguntó.\n\nCon ayuda de su abuelo, puso la semilla en la tierra y la regó cada mañana. Pasaron los días y apareció un pequeño brote verde.\n\nLuna lo cuidó con paciencia. Tiempo después, la planta dio una flor amarilla. La niña comprendió que las cosas hermosas necesitan cuidado y tiempo.",questions:[["¿Qué encontró Luna?",["Una semilla","Una pelota","Una llave"],0],["¿Quién ayudó a Luna?",["Su vecino","Su abuelo","Su maestra"],1],["¿Qué necesitó la planta para crecer?",["Cuidado y tiempo","Juguetes","Pintura"],0]]},
+2:{title:"El puente de las hormigas",text:"Después de la lluvia, un charco bloqueó el camino de las hormigas. Cada una llevaba alimento al hormiguero y ninguna podía pasar.\n\nUna hormiga observó unas ramitas cerca del árbol. Llamó a sus compañeras y entre todas las acomodaron sobre el agua.\n\nAsí construyeron un pequeño puente. Una por una cruzaron con su carga. Al final, descubrieron que trabajar juntas hacía más fácil resolver los problemas.",questions:[["¿Qué bloqueaba el camino?",["Una piedra","Un charco","Una caja"],1],["¿Qué usaron para hacer el puente?",["Ramitas","Hojas de papel","Cuerdas"],0],["¿Cuál es la enseñanza del cuento?",["Es mejor trabajar solos","La cooperación ayuda a resolver problemas","No hay que ayudar"],1]]},
+3:{title:"El mapa del manglar",text:"Tomás acompañó a su tía en una caminata por el manglar. Ella le explicó que las raíces de los árboles servían de refugio para pequeños animales y ayudaban a proteger la orilla.\n\nTomás vio cangrejos, aves y peces entre las raíces. También encontró una botella abandonada. La recogió y la guardó para depositarla en una caneca.\n\nAl regresar, dibujó un mapa del recorrido y escribió tres acciones para cuidar el manglar: no arrojar basura, respetar los animales y proteger los árboles.",questions:[["¿Qué función cumplen las raíces del manglar?",["Sirven de refugio y protegen la orilla","Producen botellas","Impiden que vivan animales"],0],["¿Qué hizo Tomás con la botella?",["La dejó allí","La lanzó al agua","La recogió"],2],["¿Para qué elaboró un mapa?",["Para recordar el recorrido y sus aprendizajes","Para vender el manglar","Para esconderse"],0]]},
+4:{title:"La voz que unió al salón",text:"En el curso de Elena, varios estudiantes tenían ideas para mejorar el patio, pero casi nadie escuchaba a los demás. Durante una reunión, Elena propuso establecer turnos para hablar y anotar todas las propuestas.\n\nAl principio fue difícil esperar, pero pronto cada estudiante pudo explicar su idea. Unos propusieron sembrar flores; otros, organizar una jornada de limpieza y pintar los juegos.\n\nEl grupo eligió las tareas por votación y repartió responsabilidades. Elena comprendió que dialogar no significa pensar igual, sino escuchar, argumentar y construir acuerdos.",questions:[["¿Qué problema tenía el curso?",["No se escuchaban entre sí","No tenían patio","No podían escribir"],0],["¿Cómo eligieron las tareas?",["Por sorteo secreto","Por votación","Decidió Elena sola"],1],["¿Qué significa dialogar según el cuento?",["Imponer una idea","Evitar las diferencias","Escuchar, argumentar y construir acuerdos"],2]]},
+5:{title:"El río también cuenta historias",text:"Para una exposición escolar, Samuel entrevistó a personas mayores de su comunidad sobre los cambios del río. Escuchó relatos de antiguas jornadas de pesca, celebraciones en la orilla y temporadas en las que el agua subía más de lo habitual.\n\nLuego comparó esos testimonios con sus propias observaciones y consultó libros de la biblioteca. Descubrió que los recuerdos aportaban experiencias valiosas, mientras que los textos le ayudaban a verificar fechas y explicar algunos fenómenos.\n\nEn su presentación, Samuel aclaró qué información provenía de entrevistas y cuál había confirmado en las fuentes escritas. Así mostró que investigar requiere escuchar, comparar y comprobar.",questions:[["¿Cuál era el propósito de Samuel?",["Preparar una exposición sobre los cambios del río","Organizar una competencia","Vender libros"],0],["¿Para qué consultó libros?",["Para reemplazar los testimonios","Para verificar datos y explicar fenómenos","Para decorar su cuaderno"],1],["¿Qué acciones caracterizan una investigación responsable?",["Copiar una sola opinión","Escuchar, comparar y comprobar","Evitar consultar fuentes"],1]]}
+};
+let selected=1;
+const storyText=document.getElementById("storyText");
+const quizArea=document.getElementById("quizArea");
+const feedback=document.getElementById("quizFeedback");
+function renderStory(){
+ const s=stories[selected];
+ document.getElementById("storyGrade").textContent="CUENTO PARA GRADO "+selected+".º";
+ document.getElementById("storyTitle").textContent=s.title;
+ storyText.textContent=s.text;
+ quizArea.innerHTML="";
+ feedback.textContent="Lee el cuento y responde las preguntas.";
+ s.questions.forEach((q,i)=>{
+  const block=document.createElement("div");block.className="question";
+  const title=document.createElement("p");title.textContent=(i+1)+". "+q[0];block.appendChild(title);
+  const options=document.createElement("div");options.className="options";
+  q[1].forEach((answer,j)=>{
+   const b=document.createElement("button");b.type="button";b.textContent=answer;
+   b.addEventListener("click",()=>{
+    if(block.dataset.done==="1")return;
+    block.dataset.done="1";
+    if(j===q[2]){b.textContent="✓ "+answer;b.disabled=true;feedback.textContent="¡Muy bien! Respuesta correcta.";}
+    else{feedback.textContent="Vuelve a leer esa parte y prueba otra vez.";block.dataset.done="0";}
+    if(j===q[2]) options.querySelectorAll("button").forEach(x=>x.disabled=true);
+   });
+   options.appendChild(b);
+  });
+  block.appendChild(options);quizArea.appendChild(block);
+ });
+}
+document.querySelectorAll("[data-grade]").forEach(b=>b.addEventListener("click",()=>{
+ selected=Number(b.dataset.grade);
+ document.querySelectorAll("[data-grade]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+ if("speechSynthesis" in window)window.speechSynthesis.cancel();
+ renderStory();
+}));
+document.getElementById("readButton").addEventListener("click",()=>{
+ if(!("speechSynthesis" in window)){feedback.textContent="Este navegador no tiene disponible la lectura en voz alta.";return;}
+ window.speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(document.getElementById("storyTitle").textContent+". "+storyText.textContent);
+ u.lang="es-CO";u.rate=.9;window.speechSynthesis.speak(u);
+});
+document.getElementById("stopButton").addEventListener("click",()=>{if("speechSynthesis" in window)window.speechSynthesis.cancel();});
+renderStory();
+</script>
+</body>
+</html>
