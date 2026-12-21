@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2563EB">
+<meta name="description" content="Laboratorio interactivo de oralidad de LectriaSaber 2.0 para practicar la expresión oral, la escucha y la argumentación.">
+<title>Laboratorio de oralidad | LectriaSaber 2.0</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.oral-lab{max-width:1000px;margin:38px auto;padding:28px;background:#fff;border-radius:22px;box-shadow:0 8px 28px #17345a18}
+.oral-top{text-align:center;margin-bottom:24px}.oral-top .fox{font-size:62px}
+.oral-tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}
+.oral-tabs button,.action{border:0;border-radius:12px;padding:12px 18px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}
+.oral-tabs button[aria-pressed="true"]{background:#123477;outline:3px solid #bfdbfe}
+.oral-panel{background:#f2f7ff;border-radius:16px;padding:22px;margin-top:16px}
+.oral-panel h2{margin-top:0}.oral-panel textarea{width:100%;min-height:110px;padding:13px;border:1px solid #b9c9df;border-radius:10px;font:inherit;box-sizing:border-box}
+.oral-prompt{font-size:1.15rem;font-weight:700;color:#173b75}
+.oral-feedback{font-weight:700;min-height:26px;margin-top:12px}
+.oral-checks{display:grid;gap:10px;margin:18px 0}.oral-checks label{background:white;padding:12px;border-radius:10px}
+.back{display:inline-block;margin:22px 0;color:#174a9a;font-weight:700}
+@media(max-width:600px){.oral-lab{margin:18px 10px;padding:18px}.oral-tabs button{flex:1}}
+</style>
+</head>
+<body>
+<header class="header"><div class="container navbar">
+<a href="index.html" class="logo"><span class="logo-icon">📚</span><span class="logo-text"><strong>LectriaSaber</strong><small>2.0</small></span></a>
+<nav class="nav" aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="cuentos.html">Lectura</a><a href="escritura.html">Escritura</a><a href="comprension.html">Comprensión</a></nav>
+</div></header>
+<main class="container">
+<a class="back" href="index.html#oralidad">← Volver a LectriaSaber</a>
+<section class="oral-lab">
+<div class="oral-top"><div class="fox">🦊🎙️</div><h1>Laboratorio de oralidad</h1><p>Con Letrín aprenderás a organizar tus ideas, hablar con claridad y escuchar con respeto.</p></div>
+<div class="oral-tabs" role="group" aria-label="Actividades de oralidad">
+<button type="button" data-tab="narrar" aria-pressed="true">📖 Narrar</button>
+<button type="button" data-tab="describir" aria-pressed="false">🔎 Describir</button>
+<button type="button" data-tab="opinar" aria-pressed="false">💬 Opinar</button>
+<button type="button" data-tab="escuchar" aria-pressed="false">👂 Escuchar</button>
+</div>
+<section class="oral-panel" id="panel-narrar">
+<h2>1. Cuenta una historia</h2><p>Observa la secuencia y cuenta lo que sucede usando inicio, desarrollo y final.</p>
+<div class="oral-prompt">🌱 Una niña encuentra una semilla, la siembra y descubre cómo crece una planta.</div>
+<p><strong>Organiza tu relato:</strong> ¿Quién participa? ¿Dónde ocurre? ¿Qué sucede primero, después y al final?</p>
+<textarea id="narracion" placeholder="Escribe palabras clave para organizar tu relato. Después, cuéntalo en voz alta."></textarea>
+<button class="action" type="button" data-speak="narracion">🔊 Escuchar mis ideas</button>
+</section>
+<section class="oral-panel" id="panel-describir" hidden>
+<h2>2. Describe con detalles</h2><p>Elige un objeto que tengas cerca. Descríbelo sin decir su nombre para que otra persona pueda adivinarlo.</p>
+<div class="oral-prompt">Pistas para describir: forma, tamaño, color, material, uso y lugar donde se encuentra.</div>
+<textarea id="descripcion" placeholder="Anota tres o más características del objeto."></textarea>
+<button class="action" type="button" data-speak="descripcion">🔊 Escuchar mi descripción</button>
+</section>
+<section class="oral-panel" id="panel-opinar" hidden>
+<h2>3. Expresa y justifica tu opinión</h2><p>Lee la situación y expresa tu punto de vista con una razón y un ejemplo.</p>
+<div class="oral-prompt">¿Por qué es importante cuidar los libros y los materiales de la escuela?</div>
+<p>Completa esta estructura: “Yo pienso que… porque… Por ejemplo…”</p>
+<textarea id="opinion" placeholder="Escribe tu opinión y una razón que la apoye."></textarea>
+<button class="action" type="button" data-speak="opinion">🔊 Escuchar mi argumento</button>
+</section>
+<section class="oral-panel" id="panel-escuchar" hidden>
+<h2>4. Escucha y comprende</h2><p>Activa la lectura, escucha con atención y responde la pregunta.</p>
+<div class="oral-prompt" id="textoEscucha">En el salón, Sara propuso crear un rincón de lectura. Sus compañeros organizaron los libros, hicieron carteles y acordaron cuidar ese espacio. Desde entonces, cada día comparten una historia.</div>
+<button class="action" type="button" id="leerTexto">🔊 Leer el texto</button>
+<p><strong>¿Qué hicieron los compañeros para crear el rincón de lectura?</strong></p>
+<div class="oral-checks">
+<label><input type="radio" name="respuesta" value="a"> Pintaron las paredes del patio.</label>
+<label><input type="radio" name="respuesta" value="b"> Organizaron libros, hicieron carteles y acordaron cuidarlo.</label>
+<label><input type="radio" name="respuesta" value="c"> Llevaron juguetes al salón.</label>
+</div>
+<button class="action" type="button" id="comprobar">Comprobar respuesta</button><p class="oral-feedback" id="feedback" aria-live="polite"></p>
+</section>
+<div class="oral-panel">
+<h2>Mi autoevaluación</h2><p>Al terminar, marca lo que lograste durante tu participación.</p>
+<div class="oral-checks">
+<label><input type="checkbox"> Organicé mis ideas antes de hablar.</label>
+<label><input type="checkbox"> Hablé con claridad y mantuve el tema.</label>
+<label><input type="checkbox"> Escuché sin interrumpir.</label>
+<label><input type="checkbox"> Expliqué mis ideas con razones o ejemplos.</label>
+</div>
+<p><strong>Recuerda:</strong> hablar bien no significa hablar mucho; significa comunicar las ideas con claridad y respeto.</p>
+</div>
+</section>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('[data-tab]')];
+tabs.forEach(button=>button.addEventListener('click',()=>{
+ tabs.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+ document.querySelectorAll('[id^="panel-"]').forEach(panel=>panel.hidden=true);
+ document.getElementById('panel-'+button.dataset.tab).hidden=false;
+}));
+document.querySelectorAll('[data-speak]').forEach(button=>button.addEventListener('click',()=>{
+ const value=document.getElementById(button.dataset.speak).value.trim();
+ if(!value){alert('Escribe primero algunas ideas para organizar tu participación.');return;}
+ if(!('speechSynthesis' in window)){alert('La lectura de voz no está disponible en este navegador.');return;}
+ speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(value);utterance.lang='es-CO';speechSynthesis.speak(utterance);
+}));
+document.getElementById('leerTexto').addEventListener('click',()=>{
+ if(!('speechSynthesis' in window)){alert('La lectura de voz no está disponible en este navegador.');return;}
+ speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(document.getElementById('textoEscucha').innerText);utterance.lang='es-CO';speechSynthesis.speak(utterance);
+});
+document.getElementById('comprobar').addEventListener('click',()=>{
+ const selected=document.querySelector('input[name="respuesta"]:checked');const feedback=document.getElementById('feedback');
+ if(!selected){feedback.textContent='Selecciona una respuesta antes de comprobar.';return;}
+ feedback.textContent=selected.value==='b'?'¡Muy bien! Identificaste las acciones principales.':'Vuelve a escuchar el texto y busca las acciones que realizaron los compañeros.';
+ feedback.style.color=selected.value==='b'?'#16713b':'#a34b00';
+});
+</script>
+</body>
+</html>
