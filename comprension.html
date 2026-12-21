@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Actividades interactivas de comprensión lectora para primaria en LectriaSaber 2.0.">
+<meta name="theme-color" content="#176b55">
+<title>Comprensión lectora | LectriaSaber 2.0</title>
+<style>
+:root{--verde:#16845f;--oscuro:#153b32;--fondo:#f2faf6;--borde:#d8ebe1;--texto:#263b34}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.6}
+header{background:#fff;border-bottom:1px solid var(--borde);padding:15px 5%}header a{color:var(--verde);font-weight:800;text-decoration:none}
+main{width:min(900px,92%);margin:35px auto 60px}.intro,.panel{background:#fff;border:1px solid var(--borde);border-radius:22px;padding:26px;margin-bottom:20px;box-shadow:0 8px 25px #173c2b0b}
+h1,h2{color:var(--oscuro);line-height:1.2}.fox{font-size:48px}.selector{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+select,button{font:inherit;border-radius:12px;padding:12px 16px}select{border:1px solid #b9d6c7;background:#fff;min-width:180px}
+button{border:0;background:var(--verde);color:#fff;font-weight:700;cursor:pointer}button:hover{filter:brightness(.94)}button:disabled{opacity:.65;cursor:default}
+.reading{background:#f6fbf8;border-left:5px solid var(--verde);padding:20px;border-radius:12px;font-size:18px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.level{padding:13px;border:1px solid var(--borde);border-radius:14px;background:#fbfefc}.level strong{display:block;color:var(--verde)}
+.question{border-top:1px solid var(--borde);padding:18px 0}.question h3{font-size:17px;margin:0 0 12px}.answers{display:grid;gap:9px}.answer{background:#fff;color:var(--texto);border:1px solid #cbded3;text-align:left}.answer.correct{background:#e4f8eb;border-color:#2a9d5b}.answer.wrong{background:#fff3e6;border-color:#d88936}.feedback{font-weight:700;margin-top:9px;min-height:24px}.score{font-size:20px;font-weight:800;color:var(--verde)}
+footer{text-align:center;color:#65776d;padding:20px}
+@media(max-width:650px){.levels{grid-template-columns:1fr}.intro,.panel{padding:20px}.reading{font-size:16px}}
+</style>
+</head>
+<body>
+<header><a href="index.html">📚 LectriaSaber 2.0 · Volver al inicio</a></header>
+<main>
+<section class="intro">
+<div class="fox">🦊</div>
+<h1>El laboratorio de comprensión lectora</h1>
+<p>Soy Letrín. Lee con atención, busca pistas en el texto y demuestra lo que comprendiste. Cada actividad tiene preguntas de nivel literal, inferencial y crítico.</p>
+<div class="selector"><label for="grado"><strong>Selecciona tu grado:</strong></label>
+<select id="grado"><option value="1">Primero</option><option value="2">Segundo</option><option value="3" selected>Tercero</option><option value="4">Cuarto</option><option value="5">Quinto</option></select>
+<button id="cargar" type="button">Comenzar actividad</button></div>
+</section>
+<section class="panel" aria-live="polite">
+<h2 id="titulo">El secreto del árbol de mango</h2>
+<div class="levels"><div class="level"><strong>🔎 Literal</strong>Encuentra información que aparece en el texto.</div><div class="level"><strong>🧩 Inferencial</strong>Relaciona pistas para descubrir información.</div><div class="level"><strong>💬 Crítico</strong>Expresa y justifica una opinión.</div></div>
+<div class="reading" id="lectura"></div>
+<div id="preguntas"></div>
+<p class="score" id="resultado" aria-live="polite"></p>
+<button type="button" id="reiniciar">Reiniciar preguntas</button>
+</section>
+</main>
+<footer>LectriaSaber 2.0 · Leer • Escribir • Hablar • Comprender</footer>
+<script>
+const actividades={
+1:{titulo:"La cometa de Ana",texto:"Ana hizo una cometa roja con papel y dos palitos. Su abuelo la ayudó a ponerle una cola larga. Cuando llegó la tarde, fueron al campo y la cometa subió con el viento. Ana estaba feliz porque había construido algo con sus propias manos.",preguntas:[
+["Literal","¿De qué color era la cometa?",["Azul","Roja","Verde"],1,"El texto dice que la cometa era roja."],
+["Inferencial","¿Por qué la cometa pudo subir?",["Porque había viento","Porque estaba lloviendo","Porque era de noche"],0,"El viento ayudó a elevar la cometa."],
+["Crítico","¿Qué enseñanza deja la historia?",["Es mejor no intentar cosas nuevas","Con ayuda y esfuerzo podemos crear algo","Debemos jugar solamente en casa"],1,"La historia muestra el valor de crear y compartir."]
+]},
+2:{titulo:"El perro que encontró el camino",texto:"Toby salió al patio detrás de una mariposa. Al poco tiempo notó que no reconocía el lugar. Se quedó quieto y escuchó la voz de Martina, su cuidadora, que lo llamaba desde la entrada. Toby siguió la voz y regresó a casa. Martina cerró la puerta del patio para evitar que volviera a salir solo.",preguntas:[
+["Literal","¿A quién escuchó Toby?",["A Martina","Al abuelo","A un vecino"],0,"Toby escuchó la voz de Martina."],
+["Inferencial","¿Por qué Martina cerró la puerta?",["Porque quería esconderse","Para evitar que Toby saliera solo otra vez","Porque iba a llover"],1,"Se puede deducir por lo ocurrido."],
+["Crítico","¿Qué acción fue más responsable?",["Dejar la puerta abierta","Ignorar a Toby","Asegurar el patio y cuidar al animal"],2,"Cuidar también implica prevenir riesgos."]
+]},
+3:{titulo:"El secreto del árbol de mango",texto:"En el patio de la escuela había un árbol de mango que casi nadie miraba. Un día, Sara observó que varias aves llegaban a sus ramas y que, bajo su sombra, los estudiantes conversaban durante el descanso. Propuso al curso recoger los residuos y cuidar el árbol. Con el paso de las semanas, más compañeros se unieron a la iniciativa y el patio se convirtió en un lugar agradable para todos.",preguntas:[
+["Literal","¿Qué animales llegaban a las ramas del árbol?",["Gatos","Aves","Mariposas"],1,"El texto menciona que varias aves llegaban a sus ramas."],
+["Inferencial","¿Por qué se unieron más compañeros a la iniciativa?",["Porque vieron que cuidar el árbol mejoraba el patio","Porque querían cortar el árbol","Porque se suspendió el descanso"],0,"Los resultados positivos motivaron a otros estudiantes."],
+["Crítico","¿Cuál sería la mejor forma de continuar el proyecto?",["Dejar toda la tarea a Sara","Organizar turnos para cuidar y limpiar el lugar","No volver a visitar el patio"],1,"La responsabilidad compartida ayuda a mantener el espacio."]
+]},
+4:{titulo:"Una noticia para la comunidad",texto:"La biblioteca del barrio permanecía casi vacía por las tardes. Un grupo de estudiantes propuso organizar encuentros de lectura los viernes. Prepararon invitaciones, seleccionaron relatos breves y pidieron a algunos adultos que participaran como lectores invitados. Después de un mes, la asistencia aumentó y varias familias comenzaron a llevar libros prestados a casa.",preguntas:[
+["Literal","¿Qué día se organizaron los encuentros?",["Lunes","Miércoles","Viernes"],2,"Los encuentros se programaron los viernes."],
+["Inferencial","¿Qué ayudó a que aumentara la asistencia?",["Las invitaciones y la participación de la comunidad","El cierre de la biblioteca","La eliminación de los libros"],0,"Las acciones acercaron a más personas a la biblioteca."],
+["Crítico","¿Qué propuesta fortalecería la iniciativa?",["Suspender los encuentros","Crear un club de lectura con participación de familias","Guardar los libros para que nadie los use"],1,"Un club permitiría dar continuidad al proyecto."]
+]},
+5:{titulo:"El río también necesita nuestra voz",texto:"Durante una visita al río, un grupo de estudiantes encontró residuos cerca de la orilla. En lugar de limitarse a comentarlo, registraron lo observado, consultaron información sobre el impacto de la contaminación y entrevistaron a pescadores de la zona. Luego presentaron sus conclusiones en la escuela y propusieron una campaña comunitaria. Comprendieron que informar con evidencias y convocar a otros podía convertirse en el primer paso para proteger el entorno.",preguntas:[
+["Literal","¿A quiénes entrevistaron los estudiantes?",["A comerciantes del centro","A pescadores de la zona","A turistas"],1,"El texto señala que entrevistaron a pescadores."],
+["Inferencial","¿Por qué registraron y consultaron información antes de presentar sus conclusiones?",["Para sustentar sus propuestas con evidencias","Para evitar hablar con la comunidad","Para cambiar el tema de la visita"],0,"La información permite fundamentar una propuesta."],
+["Crítico","¿Cuál propuesta responde mejor al problema descrito?",["Publicar rumores sobre el río","Organizar una campaña basada en evidencias y acciones comunitarias","Ignorar los residuos porque están en la orilla"],1,"Una campaña informada puede movilizar a la comunidad."]
+]}
+};
+const grado=document.getElementById("grado"),titulo=document.getElementById("titulo"),lectura=document.getElementById("lectura"),preguntas=document.getElementById("preguntas"),resultado=document.getElementById("resultado");
+function cargar(){const a=actividades[grado.value];titulo.textContent=a.titulo;lectura.textContent=a.texto;preguntas.innerHTML="";resultado.textContent="";a.preguntas.forEach((p,i)=>{const section=document.createElement("section");section.className="question";const h=document.createElement("h3");h.textContent=(i+1)+". "+p[0]+": "+p[1];section.appendChild(h);const answers=document.createElement("div");answers.className="answers";p[2].forEach((op,j)=>{const b=document.createElement("button");b.type="button";b.className="answer";b.textContent=String.fromCharCode(65+j)+". "+op;b.addEventListener("click",()=>{if(section.dataset.done)return;section.dataset.done="1";const ok=j===p[3];b.classList.add(ok?"correct":"wrong");section.querySelectorAll("button").forEach(x=>x.disabled=true);const f=document.createElement("div");f.className="feedback";f.textContent=(ok?"¡Correcto! ":"Revisa la pista. ")+p[4];section.appendChild(f);actualizar();});answers.appendChild(b)});section.appendChild(answers);preguntas.appendChild(section)});actualizar()}
+function actualizar(){const total=preguntas.querySelectorAll(".question").length;const respondidas=preguntas.querySelectorAll('.question[data-done="1"]').length;const correctas=preguntas.querySelectorAll(".answer.correct").length;resultado.textContent=respondidas===total?"Resultado: "+correctas+" de "+total+" respuestas correctas.": "Preguntas respondidas: "+respondidas+" de "+total;}
+document.getElementById("cargar").addEventListener("click",cargar);document.getElementById("reiniciar").addEventListener("click",cargar);grado.addEventListener("change",cargar);cargar();
+</script>
+</body>
+</html>
